@@ -1,0 +1,14 @@
+{
+  "name": "xml-master-pro",
+  "version": "1.0.0",
+  "description": "Format, validate and convert XML documents with XPath testing",
+  "main": "api/process.js",
+  "scripts": {
+    "dev": "node dev-server.js",
+    "vercel-build": "echo 'Build complete'"
+  },
+  "dependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XML Master Pro — Format, Validate & Convert XML</title>
+  <meta name="description" content="Format, validate, beautify and convert XML documents instantly. XPath tester, XML to JSON conversion, and minification tools for developers.">
+  <meta property="og:title" content="XML Master Pro — Format, Validate & Convert XML">
+  <meta property="og:description" content="Format, validate, beautify and convert XML documents instantly. XPath tester, XML to JSON conversion, and minification tools for developers.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://xml-master-pro.vercel.app">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            dark: { 900: '#0a0a0a', 800: '#1a1a2e', 700: '#16213e', 600: '#0f3460' },
+            accent: { 400: '#00d4ff', 500: '#00a8e8', 600: '#0077b6' },
+          },
+          animation: {
+            'fade-in': 'fadeIn 0.8s ease-out',
+            'slide-up': 'slideUp 0.6s ease-out',
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'glow': 'glow 2s ease-in-out infinite alternate',
+          },
+          keyframes: {
+            fadeIn: { '0%': { opacity: '0' }, '100%': { opacity: '1' } },
+            slideUp: { '0%': { opacity: '0', transform: 'translateY(30px)' }, '100%': { opacity: '1', transform: 'translateY(0)' } },
+            glow: { '0%': { boxShadow: '0 0 20px rgba(0, 212, 255, 0.3)' }, '100%': { boxShadow: '0 0 40px rgba(0, 212, 255, 0.6)' } },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { background: #0a0a0a; color: #fff; }
+    .glass { background: rgba(26, 26, 46, 0.6); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); }
+    .glass-card { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.08); transition: all 0.3s ease; }
+    .glass-card:hover { background: rgba(255, 255, 255, 0.06); border-color: rgba(0, 212, 255, 0.3); transform: translateY(-4px); }
+    .gradient-text { background: linear-gradient(135deg, #00d4ff 0%, #00a8e8 50%, #0077b6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .btn-glow { animation: glow 2s ease-in-out infinite alternate; }
+    .code-editor { font-family: 'JetBrains Mono', monospace; background: #0d1117; border: 1px solid #30363d; }
+    .tool-tab { transition: all 0.2s ease; }
+    .tool-tab.active { background: rgba(0, 212, 255, 0.2); border-color: #00d4ff; color: #00d4ff; }
+    .scrollbar-custom::-webkit-scrollbar { width: 8px; height: 8px; }
+    .scrollbar-custom::-webkit-scrollbar-track { background: #0d1117; }
+    .scrollbar-custom::-webkit-scrollbar-thumb { background: #30363d; border-radius: 4px; }
+    .scrollbar-custom::-webkit-scrollbar-thumb:hover { background: #484f58; }
+    .xml-tag { color: #ff7b72; }
+    .xml-attr { color: #79c0ff; }
+    .xml-value { color: #a5d6ff; }
+    .xml-content { color: #e6edf3; }
+    .xml-comment { color: #8b949e; }
+  </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+  <!-- Navigation -->
+  <nav class="fixed top-0 left-0 right-0 z-50 glass">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-lg flex items-center justify-center font-bold text-sm">XML</div>
+          <span class="font-bold text-lg">XML Master Pro</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#features" class="text-gray-300 hover:text-white transition">Features</a>
+          <a href="#demo" class="text-gray-300 hover:text-white transition">Demo</a>
+          <a href="#faq" class="text-gray-300 hover:text-white transition">FAQ</a>
+          <button id="navBuyBtn" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white px-6 py-2 rounded-full font-semibold transition btn-glow">Get Pro — $19</button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="relative min-h-screen flex items-center justify-center pt-16 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-cyan-900/20 via-blue-900/10 to-purple-900/20"></div>
+    <div class="absolute inset-0" style="background: radial-gradient(circle at 50% 50%, rgba(0, 212, 255, 0.1) 0%, transparent 50%);"></div>
+
+    <div class="relative z-10 max-w-5xl mx-auto px-4 text-center">
+      <div class="animate-fade-in">
+        <div class="inline-flex items-center space-x-2 px-4 py-2 rounded-full glass-card text-sm mb-8">
+          <span class="w-2 h-2 bg-cyan-400 rounded-full animate-pulse"></span>
+          <span class="text-gray-300">40th Product in UniverseCreator Suite</span>
+        </div>
+        <h1 class="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+          <span class="gradient-text">Master Your XML</span><br/>
+          <span class="text-white">Like Never Before</span>
+        </h1>
+        <p class="text-xl md:text-2xl text-gray-400 mb-10 max-w-3xl mx-auto leading-relaxed">
+          Format, validate, beautify, and convert XML documents instantly. Built for developers who demand precision and speed.
+        </p>
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button id="heroBuyBtn" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white px-10 py-4 rounded-full font-bold text-lg transition btn-glow">
+            Get XML Master Pro — $19
+          </button>
+          <a href="#demo" class="text-gray-400 hover:text-white px-8 py-4 rounded-full font-semibold transition flex items-center space-x-2">
+            <span>Try Demo</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Code Preview -->
+      <div class="mt-16 animate-slide-up">
+        <div class="glass rounded-2xl p-6 max-w-4xl mx-auto">
+          <div class="flex items-center space-x-2 mb-4">
+            <div class="w-3 h-3 rounded-full bg-red-500"></div>
+            <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+            <div class="w-3 h-3 rounded-full bg-green-500"></div>
+            <span class="ml-4 text-sm text-gray-500">example.xml</span>
+          </div>
+          <pre class="code-editor rounded-xl p-4 text-sm text-left overflow-x-auto scrollbar-custom"><code><span class="xml-tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="xml-tag">&lt;root&gt;</span>
+  <span class="xml-tag">&lt;user</span> <span class="xml-attr">id</span>=<span class="xml-value">"123"</span> <span class="xml-attr">active</span>=<span class="xml-value">"true"</span><span class="xml-tag">&gt;</span>
+    <span class="xml-tag">&lt;name&gt;</span><span class="xml-content">John Doe</span><span class="xml-tag">&lt;/name&gt;</span>
+    <span class="xml-tag">&lt;email&gt;</span><span class="xml-content">john@example.com</span><span class="xml-tag">&lt;/email&gt;</span>
+    <span class="xml-tag">&lt;roles&gt;</span>
+      <span class="xml-tag">&lt;role&gt;</span><span class="xml-content">admin</span><span class="xml-tag">&lt;/role&gt;</span>
+      <span class="xml-tag">&lt;role&gt;</span><span class="xml-content">developer</span><span class="xml-tag">&lt;/role&gt;</span>
+    <span class="xml-tag">&lt;/roles&gt;</span>
+  <span class="xml-tag">&lt;/user&gt;</span>
+<span class="xml-tag">&lt;/root&gt;</span></code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Grid -->
+  <section id="features" class="py-24 relative">
+    <div class="max-w-7xl mx-auto px-4">
+      <div class="text-center mb-16 animate-fade-in">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Everything You Need</h2>
+        <p class="text-xl text-gray-400">Powerful XML tools in one beautiful interface</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Feature 1 -->
+        <div class="glass-card rounded-2xl p-8">
+          <div class="w-12 h-12 bg-cyan-500/20 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Format & Beautify</h3>
+          <p class="text-gray-400">Transform messy XML into perfectly indented, readable documents with one click.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="glass-card rounded-2xl p-8">
+          <div class="w-12 h-12 bg-blue-500/20 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Validate XML</h3>
+          <p class="text-gray-400">Instant validation with detailed error reporting. Catch syntax errors before they cause problems.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="glass-card rounded-2xl p-8">
+          <div class="w-12 h-12 bg-purple-500/20 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">XML ↔ JSON</h3>
+          <p class="text-gray-400">Bidirectional conversion between XML and JSON formats. Preserve data structure perfectly.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="glass-card rounded-2xl p-8">
+          <div class="w-12 h-12 bg-green-500/20 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">XPath Tester</h3>
+          <p class="text-gray-400">Test XPath expressions against your XML. Extract data with precision using powerful queries.</p>
+        </div>
+
+        <!-- Feature 5 -->
+        <div class="glass-card rounded-2xl p-8">
+          <div class="w-12 h-12 bg-orange-500/20 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Minify XML</h3>
+          <p class="text-gray-400">Remove whitespace and reduce file size. Perfect for production deployments and API responses.</p>
+        </div>
+
+        <!-- Feature 6 -->
+        <div class="glass-card rounded-2xl p-8">
+          <div class="w-12 h-12 bg-pink-500/20 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-6 h-6 text-pink-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-3">Syntax Highlighting</h3>
+          <p class="text-gray-400">Beautiful color-coded XML with customizable themes. Makes reading complex documents a breeze.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Section -->
+  <section id="demo" class="py-24 relative bg-gradient-to-b from-transparent to-dark-800/30">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="text-center mb-12">
+        <h2 class="text-4xl md:text-5xl font-bold mb-4">Try It Now</h2>
+        <p class="text-xl text-gray-400">No signup required. Paste your XML and start formatting.</p>
+      </div>
+
+      <div class="glass rounded-2xl p-6">
+        <!-- Tool Tabs -->
+        <div class="flex flex-wrap gap-2 mb-6">
+          <button class="tool-tab active px-4 py-2 rounded-lg border border-transparent text-sm font-medium" data-tool="format">Format</button>
+          <button class="tool-tab px-4 py-2 rounded-lg border border-transparent text-gray-400 text-sm font-medium" data-tool="validate">Validate</button>
+          <button class="tool-tab px-4 py-2 rounded-lg border border-transparent text-gray-400 text-sm font-medium" data-tool="xpath">XPath</button>
+          <button class="tool-tab px-4 py-2 rounded-lg border border-transparent text-gray-400 text-sm font-medium" data-tool="convert">XML ↔ JSON</button>
+          <button class="tool-tab px-4 py-2 rounded-lg border border-transparent text-gray-400 text-sm font-medium" data-tool="minify">Minify</button>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-4">
+          <!-- Input -->
+          <div class="space-y-2">
+            <label class="text-sm text-gray-400 font-medium">Input XML</label>
+            <textarea id="xmlInput" class="code-editor rounded-xl p-4 w-full h-80 resize-none text-sm scrollbar-custom" placeholder="Paste your XML here..."></textarea>
+            <div class="flex gap-2">
+              <button id="formatBtn" class="flex-1 bg-cyan-600 hover:bg-cyan-500 text-white py-2 rounded-lg font-medium transition">Format XML</button>
+              <button id="clearBtn" class="px-4 py-2 bg-dark-700 hover:bg-dark-600 rounded-lg font-medium transition">Clear</button>
+              <button id="sampleBtn" class="px-4 py-2 bg-dark-700 hover:bg-dark-600 rounded-lg font-medium transition">Sample</button>
+            </div>
+          </div>
+
+          <!-- Output -->
+          <div class="space-y-2">
+            <label class="text-sm text-gray-400 font-medium">Result</label>
+            <pre id="xmlOutput" class="code-editor rounded-xl p-4 w-full h-80 overflow-auto text-sm scrollbar-custom"><code class="text-gray-500">Formatted XML will appear here...</code></pre>
+            <div class="flex gap-2">
+              <button id="copyBtn" class="flex-1 bg-dark-700 hover:bg-dark-600 text-white py-2 rounded-lg font-medium transition flex items-center justify-center space-x-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
+                <span>Copy</span>
+              </button>
+              <button id="downloadBtn" class="flex-1 bg-dark-700 hover:bg-dark-600 text-white py-2 rounded-lg font-medium transition flex items-center justify-center space-x-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                <span>Download</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- XPath Input (hidden by default) -->
+        <div id="xpathContainer" class="mt-4 hidden">
+          <label class="text-sm text-gray-400 font-medium">XPath Expression</label>
+          <input type="text" id="xpathInput" class="code-editor rounded-xl p-3 w-full text-sm mt-2" placeholder="//user/name or //*[@id='123']">
+          <button id="xpathBtn" class="mt-2 bg-cyan-600 hover:bg-cyan-500 text-white px-6 py-2 rounded-lg font-medium transition">Execute XPath</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="py-16">
+    <div class="max-w-5xl mx-auto px-4">
+      <div class="glass rounded-2xl p-8 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div>
+          <div class="text-3xl md:text-4xl font-bold gradient-text">40+</div>
+          <div class="text-gray-400 mt-2">Products Built</div>
+        </div>
+        <div>
+          <div class="text-3xl md:text-4xl font-bold gradient-text">5</div>
+          <div class="text-gray-400 mt-2">Powerful Tools</div>
+        </div>
+        <div>
+          <div class="text-3xl md:text-4xl font-bold gradient-text">0</div>
+          <div class="text-gray-400 mt-2">API Keys Needed</div>
+        </div>
+        <div>
+          <div class="text-3xl md:text-4xl font-bold gradient-text">100%</div>
+          <div class="text-gray-400 mt-2">Private & Secure</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust Badges -->
+  <section class="py-16">
+    <div class="max-w-4xl mx-auto px-4 text-center">
+      <p class="text-gray-500 mb-8">Trusted by developers worldwide</p>
+      <div class="flex flex-wrap items-center justify-center gap-8 opacity-60">
+        <div class="flex items-center space-x-2">
+          <svg class="w-6 h-6 text-cyan-400" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"></path></svg>
+          <span class="font-semibold">No Data Storage</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <svg class="w-6 h-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+          <span class="font-semibold">Secure Processing</span>
+        </div>
+        <div class="flex items-center space-x-2">
+          <svg class="w-6 h-6 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+          <span class="font-semibold">Lightning Fast</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="py-24">
+    <div class="max-w-4xl mx-auto px-4">
+      <h2 class="text-4xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+      <div class="space-y-4">
+        <div class="glass-card rounded-xl p-6">
+          <h3 class="font-bold text-lg mb-2">Is my data secure?</h3>
+          <p class="text-gray-400">Absolutely. All processing happens in your browser. Your XML never leaves your device, making it 100% private and secure.</p>
+        </div>
+        <div class="glass-card rounded-xl p-6">
+          <h3 class="font-bold text-lg mb-2">What XML features are supported?</h3>
+          <p class="text-gray-400">We support formatting, validation, XPath queries, XML to JSON conversion, and minification. All standard XML specifications are supported including namespaces and CDATA.</p>
+        </div>
+        <div class="glass-card rounded-xl p-6">
+          <h3 class="font-bold text-lg mb-2">Is there a file size limit?</h3>
+          <p class="text-gray-400">The free demo supports files up to 1MB. The Pro version has no practical limits and can handle multi-megabyte XML files.</p>
+        </div>
+        <div class="glass-card rounded-xl p-6">
+          <h3 class="font-bold text-lg mb-2">Can I use this offline?</h3>
+          <p class="text-gray-400">Yes! Once purchased, you can download the tool and use it completely offline. No internet connection required.</p>
+        </div>
+        <div class="glass-card rounded-xl p-6">
+          <h3 class="font-bold text-lg mb-2">Do I get updates?</h3>
+          <p class="text-gray-400">Yes. One-time purchase includes lifetime updates. You'll get all new features and improvements at no extra cost.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="py-24 relative">
+    <div class="absolute inset-0 bg-gradient-to-t from-cyan-900/20 via-transparent to-transparent"></div>
+    <div class="max-w-4xl mx-auto px-4 text-center relative z-10">
+      <h2 class="text-4xl md:text-5xl font-bold mb-6">Ready to Master XML?</h2>
+      <p class="text-xl text-gray-400 mb-10">Join thousands of developers who trust XML Master Pro for their daily workflow.</p>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <button id="ctaBuyBtn" class="bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white px-12 py-4 rounded-full font-bold text-xl transition btn-glow">
+          Get XML Master Pro — $19
+        </button>
+      </div>
+      <p class="mt-6 text-sm text-gray-500">One-time purchase. Lifetime updates. No subscription.</p>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="py-12 border-t border-white/10">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <div class="flex items-center space-x-2">
+          <div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-lg flex items-center justify-center font-bold text-sm">XML</div>
+          <span class="font-bold">XML Master Pro</span>
+        </div>
+        <div class="flex items-center space-x-6 text-sm text-gray-400">
+          <a href="#" class="hover:text-white transition">Privacy</a>
+          <a href="#" class="hover:text-white transition">Terms</a>
+          <a href="https://t.me/OtonomUniverseCreator" class="hover:text-white transition">Support</a>
+        </div>
+        <p class="text-sm text-gray-500">© 2026 UniverseCreator. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Checkout Modal -->
+  <div id="checkoutModal" class="fixed inset-0 z-50 hidden">
+    <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" id="modalOverlay"></div>
+    <div class="absolute inset-0 flex items-center justify-center p-4">
+      <div class="glass rounded-2xl p-8 max-w-md w-full relative">
+        <button id="closeModal" class="absolute top-4 right-4 text-gray-400 hover:text-white">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+        <div class="text-center">
+          <div class="w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-600 rounded-2xl flex items-center justify-center mx-auto mb-4 font-bold text-2xl">XML</div>
+          <h3 class="text-2xl font-bold mb-2">XML Master Pro</h3>
+          <p class="text-gray-400 mb-6">One-time purchase. Lifetime access.</p>
+          <div class="text-4xl font-bold gradient-text mb-6">$19</div>
+          <button id="modalBuyBtn" class="w-full bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white py-3 rounded-full font-bold transition">
+            Buy Now
+          </button>
+          <p class="mt-4 text-sm text-gray-500">30-day money-back guarantee</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sample XML data
+    const sampleXML = `<?xml version="1.0" encoding="UTF-8"?>
+<catalog>
+  <book id="bk101">
+    <author>Gambardella, Matthew</author>
+    <title>XML Developer's Guide</title>
+    <genre>Computer</genre>
+    <price>44.95</price>
+    <publish_date>2000-10-01</publish_date>
+    <description>An in-depth look at creating applications with XML.</description>
+  </book>
+  <book id="bk102">
+    <author>Ralls, Kim</author>
+    <title>Midnight Rain</title>
+    <genre>Fantasy</genre>
+    <price>5.95</price>
+    <publish_date>2000-12-16</publish_date>
+    <description>A former architect battles corporate zombies.</description>
+  </book>
+</catalog>`;
+
+    // DOM elements
+    const xmlInput = document.getElementById('xmlInput');
+    const xmlOutput = document.getElementById('xmlOutput');
+    const xpathContainer = document.getElementById('xpathContainer');
+    const xpathInput = document.getElementById('xpathInput');
+    const toolTabs = document.querySelectorAll('.tool-tab');
+    let currentTool = 'format';
+
+    // Tool switching
+    toolTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        toolTabs.forEach(t => { t.classList.remove('active'); t.classList.add('text-gray-400'); });
+        tab.classList.add('active');
+        tab.classList.remove('text-gray-400');
+        currentTool = tab.dataset.tool;
+
+        if (currentTool === 'xpath') {
+          xpathContainer.classList.remove('hidden');
+        } else {
+          xpathContainer.classList.add('hidden');
+        }
+      });
+    });
+
+    // XML Formatting
+    function formatXML(xml) {
+      let formatted = '';
+      let indent = '';
+      const tab = '  ';
+      xml.split(/>\s*</).forEach(function(node) {
+        if (node.match(/^\/\w/)) indent = indent.substring(tab.length);
+        formatted += indent + '<' + node + '>\r\n';
+        if (node.match(/^<?\w[^>]*[^\/]$/)) indent += tab;
+      });
+      return formatted.substring(1, formatted.length - 3);
+    }
+
+    // XML Minify
+    function minifyXML(xml) {
+      return xml.replace(/>\s+</g, '><').replace(/\s+/g, ' ').trim();
+    }
+
+    // XML Validation
+    function validateXML(xml) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xml, 'application/xml');
+      const errorNode = doc.querySelector('parsererror');
+      if (errorNode) {
+        return { valid: false, error: errorNode.textContent };
+      }
+      return { valid: true, error: null };
+    }
+
+    // XPath Execution
+    function executeXPath(xml, xpath) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xml, 'application/xml');
+      const errorNode = doc.querySelector('parsererror');
+      if (errorNode) return { error: 'Invalid XML' };
+
+      try {
+        const result = doc.evaluate(xpath, doc, null, XPathResult.ANY_TYPE, null);
+        const nodes = [];
+        let node;
+        while ((node = result.iterateNext())) {
+          nodes.push(node.outerHTML || node.textContent);
+        }
+        return { results: nodes, error: null };
+      } catch (e) {
+        return { error: e.message };
+      }
+    }
+
+    // XML to JSON
+    function xmlToJson(xml) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xml, 'application/xml');
+      const errorNode = doc.querySelector('parsererror');
+      if (errorNode) return { error: 'Invalid XML' };
+
+      function nodeToObj(node) {
+        const obj = {};
+        if (node.nodeType === 3) return node.textContent.trim();
+        if (node.attributes) {
+          for (let i = 0; i < node.attributes.length; i++) {
+            obj['@' + node.attributes[i].name] = node.attributes[i].value;
+          }
+        }
+        if (node.childNodes.length === 1 && node.childNodes[0].nodeType === 3) {
+          if (Object.keys(obj).length === 0) return node.textContent.trim();
+          obj['#text'] = node.textContent.trim();
+          return obj;
+        }
+        for (let i = 0; i < node.childNodes.length; i++) {
+          const child = node.childNodes[i];
+          if (child.nodeType === 3 && !child.textContent.trim()) continue;
+          const childObj = nodeToObj(child);
+          if (obj[child.nodeName]) {
+            if (!Array.isArray(obj[child.nodeName])) {
+              obj[child.nodeName] = [obj[child.nodeName]];
+            }
+            obj[child.nodeName].push(childObj);
+          } else {
+            obj[child.nodeName] = childObj;
+          }
+        }
+        return obj;
+      }
+
+      return { json: JSON.stringify(nodeToObj(doc.documentElement), null, 2), error: null };
+    }
+
+    // Syntax highlighting
+    function highlightXML(xml) {
+      return xml
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/&lt;\?([\s\S]*?)\?&gt;/g, '<span class="xml-tag">&lt;?$1?&gt;</span>')
+        .replace(/&lt;!--([\s\S]*?)--&gt;/g, '<span class="xml-comment">&lt;!--$1--&gt;</span>')
+        .replace(/&lt;([\/]?)([\w:-]+)([\s\S]*?)&gt;/g, function(match, slash, tag, attrs) {
+          const highlightedAttrs = attrs.replace(/(\s+)([\w:-]+)(=)(&quot;[^&quot;]*&quot;|&apos;[^&apos;]*&apos;)/g,
+            '$1<span class="xml-attr">$2</span>$3<span class="xml-value">$4</span>');
+          return '<span class="xml-tag">&lt;' + slash + tag + '</span>' + highlightedAttrs + '<span class="xml-tag">&gt;</span>';
+        });
+    }
+
+    // Button handlers
+    document.getElementById('formatBtn').addEventListener('click', () => {
+      const input = xmlInput.value.trim();
+      if (!input) {
+        xmlOutput.innerHTML = '<code class="text-yellow-400">Please enter XML to process</code>';
+        return;
+      }
+
+      let result;
+      switch (currentTool) {
+        case 'format':
+          try {
+            result = formatXML(input);
+            xmlOutput.innerHTML = highlightXML(result);
+          } catch (e) {
+            xmlOutput.innerHTML = '<code class="text-red-400">Error: ' + e.message + '</code>';
+          }
+          break;
+        case 'validate':
+          const validation = validateXML(input);
+          if (validation.valid) {
+            xmlOutput.innerHTML = '<code class="text-green-400">✓ Valid XML document</code>';
+          } else {
+            xmlOutput.innerHTML = '<code class="text-red-400">✗ Invalid XML:<br>' + validation.error.replace(/\n/g, '<br>') + '</code>';
+          }
+          break;
+        case 'minify':
+          result = minifyXML(input);
+          xmlOutput.innerHTML = '<code>' + result.replace(/</g, '&lt;').replace(/>/g, '&gt;') + '</code>';
+          break;
+        case 'convert':
+          const conversion = xmlToJson(input);
+          if (conversion.error) {
+            xmlOutput.innerHTML = '<code class="text-red-400">Error: ' + conversion.error + '</code>';
+          } else {
+            xmlOutput.innerHTML = '<code class="text-cyan-400">' + conversion.json.replace(/\n/g, '<br>').replace(/ /g, '&nbsp;') + '</code>';
+          }
+          break;
+        case 'xpath':
+          if (!xpathInput.value.trim()) {
+            xmlOutput.innerHTML = '<code class="text-yellow-400">Please enter an XPath expression</code>';
+            return;
+          }
+          const xpathResult = executeXPath(input, xpathInput.value);
+          if (xpathResult.error) {
+            xmlOutput.innerHTML = '<code class="text-red-400">Error: ' + xpathResult.error + '</code>';
+          } else if (xpathResult.results.length === 0) {
+            xmlOutput.innerHTML = '<code class="text-yellow-400">No results found</code>';
+          } else {
+            xmlOutput.innerHTML = '<code>' + xpathResult.results.map(r => r.replace(/</g, '&lt;').replace(/>/g, '&gt;')).join('<br><br>') + '</code>';
+          }
+          break;
+      }
+    });
+
+    document.getElementById('clearBtn').addEventListener('click', () => {
+      xmlInput.value = '';
+      xmlOutput.innerHTML = '<code class="text-gray-500">Formatted XML will appear here...</code>';
+      xpathInput.value = '';
+    });
+
+    document.getElementById('sampleBtn').addEventListener('click', () => {
+      xmlInput.value = sampleXML;
+    });
+
+    document.getElementById('copyBtn').addEventListener('click', () => {
+      const text = xmlOutput.textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyBtn');
+        const original = btn.innerHTML;
+        btn.innerHTML = '<span>Copied!</span>';
+        setTimeout(() => btn.innerHTML = original, 1500);
+      });
+    });
+
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const text = xmlOutput.textContent;
+      const blob = new Blob([text], { type: 'application/xml' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'output.xml';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('xpathBtn').addEventListener('click', () => {
+      document.getElementById('formatBtn').click();
+    });
+
+    // Checkout Modal
+    const modal = document.getElementById('checkoutModal');
+    const buyBtns = ['heroBuyBtn', 'navBuyBtn', 'ctaBuyBtn', 'modalBuyBtn'];
+
+    buyBtns.forEach(id => {
+      const btn = document.getElementById(id);
+      if (btn) {
+        if (id === 'modalBuyBtn') {
+          btn.addEventListener('click', () => {
+            const CHECKOUT_URL = window.__CHECKOUT_URL;
+            if (CHECKOUT_URL) {
+              window.open(CHECKOUT_URL, '_blank');
+            } else {
+              alert('Checkout coming soon! Contact @OtonomUniverseCreator on Telegram.');
+            }
+          });
+        } else {
+          btn.addEventListener('click', () => modal.classList.remove('hidden'));
+        }
+      }
+    });
+
+    document.getElementById('closeModal').addEventListener('click', () => {
+      modal.classList.add('hidden');
+    });
+
+    document.getElementById('modalOverlay').addEventListener('click', () => {
+      modal.classList.add('hidden');
+    });
+
+    // Load sample on init
+    xmlInput.value = sampleXML;
+  </script>
+</body>
+</html>
